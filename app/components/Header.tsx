@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowDown, TrendingUp, LayoutTemplate, ArrowRight, BarChart3 } from "lucide-react";
 import { SITE_HOST } from "@/lib/site";
+import { openChatbase } from "./ChatbaseWidget";
 
 const hostDot = SITE_HOST.indexOf(".");
 const siteHostStart = hostDot === -1 ? SITE_HOST : SITE_HOST.slice(0, hostDot);
@@ -18,12 +20,21 @@ const servicos = [
 
 const links = [
   { href: "/#quem-sou", label: "Quem sou" },
+  { href: "/#assistente", label: "Assistente" },
   { href: "/#contato", label: "Contato" },
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicosOpen, setServicosOpen] = useState(false);
+
+  const handleAssistenteClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+    e.preventDefault();
+    openChatbase();
+    setOpen(false);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-[#0a0a0b]/85 backdrop-blur-xl">
@@ -100,6 +111,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
+              onClick={link.href === "/#assistente" ? handleAssistenteClick : undefined}
               className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 transition hover:bg-white/5 hover:text-white"
             >
               {link.label}
@@ -169,7 +181,11 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onClick={
+                    link.href === "/#assistente"
+                      ? handleAssistenteClick
+                      : () => setOpen(false)
+                  }
                   className="block rounded-lg px-4 py-3 text-zinc-300 transition hover:bg-white/5 hover:text-white"
                 >
                   {link.label}

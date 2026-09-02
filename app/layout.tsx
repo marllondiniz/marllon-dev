@@ -5,6 +5,7 @@ import ConditionalHeader from "./components/ConditionalHeader";
 import ConditionalSiteFooter from "./components/ConditionalSiteFooter";
 import MainPadding from "./components/MainPadding";
 import CookieConsentOnlyHome from "./components/CookieConsentOnlyHome";
+import ChatbaseWidgetOnlyHome from "./components/ChatbaseWidgetOnlyHome";
 import BodyOverlayControl from "./components/BodyOverlayControl";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_HOST, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -21,24 +22,22 @@ const spaceGrotesk = Space_Grotesk({
 
 const siteUrl = SITE_URL;
 const siteName = SITE_NAME;
-const defaultSiteTitle = `${SITE_HOST} — Desenvolvimento Back-end | Web | Integrações | Automação | Dados`;
+const defaultSiteTitle = `${SITE_HOST} — Tráfego pago | Sites que convertem | Dashboards`;
 const siteDescription =
-  "Desenvolvedor especializado em back-end, desenvolvimento web, integrações de APIs, automações e soluções orientadas a dados. Início de um futuro próspero. Espírito Santo, Brasil.";
+  "No zinid.tech, desde 2022: tráfego pago, sites que convertem e dashboards para decidir. Início de um futuro próspero. Espírito Santo, Brasil.";
 const keywords = [
-  "desenvolvedor back-end",
-  "desenvolvedor web",
-  "integrações API",
-  "automação",
-  "dados",
-  "Python",
-  "Node.js",
-  "API REST",
-  "desenvolvimento software",
+  "gestão de tráfego",
+  "tráfego pago",
+  "site em 72h",
+  "landing page",
+  "dashboards",
+  "métricas",
+  "conversão",
+  "Meta Ads",
+  "desenvolvimento web",
   "Espírito Santo",
   "Brasil",
   SITE_HOST,
-  "programador",
-  "engenheiro de software",
 ];
 
 export const metadata: Metadata = {
@@ -69,7 +68,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: `${SITE_HOST} — desenvolvimento back-end e web`,
+        alt: `${SITE_HOST} — tráfego pago, sites e dashboards`,
         type: "image/png",
       },
     ],
@@ -125,7 +124,7 @@ export default function RootLayout({
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/favicon.png`,
     description:
-      "Desenvolvedor especializado em back-end, desenvolvimento web, integrações de APIs, automações e soluções orientadas a dados.",
+      "No zinid.tech, desde 2022: tráfego pago, sites que convertem e dashboards para acompanhar resultado.",
     address: {
       "@type": "PostalAddress",
       addressRegion: "ES",
@@ -138,15 +137,13 @@ export default function RootLayout({
       "https://github.com/marllondiniz", // Adicione se tiver
     ],
     knowsAbout: [
-      "Back-end Development",
+      "Gestão de tráfego",
+      "Tráfego pago",
+      "Sites que convertem",
+      "Landing pages",
+      "Dashboards",
+      "Métricas e KPIs",
       "Web Development",
-      "API Integration",
-      "Automation",
-      "Artificial Intelligence",
-      "Python",
-      "Node.js",
-      "REST API",
-      "Software Development",
     ],
   };
 
@@ -164,6 +161,7 @@ export default function RootLayout({
         <MainPadding>{children}</MainPadding>
         <ConditionalSiteFooter />
         <CookieConsentOnlyHome />
+        <ChatbaseWidgetOnlyHome />
         <Analytics />
       </body>
     </html>

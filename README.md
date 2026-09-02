@@ -104,7 +104,7 @@ O site está configurado como PWA com:
 ## 📞 Contato
 
 - **Email**: marllonzinid@gmail.com
-- **WhatsApp**: (27) 99233-8038
+- **WhatsApp**: (27) 98879-2431
 - **LinkedIn**: [Marllon Diniz](https://www.linkedin.com/in/marllon-diniz)
 - **Localização**: Espírito Santo, Brasil
 

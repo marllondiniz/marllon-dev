@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
-import { Code2, Plug, Workflow, BarChart3, Box, Zap, Target } from "lucide-react";
+import { TrendingUp, LayoutTemplate, BarChart3 } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
 import BlurText from "./BlurText";
 import { SITE_HOST } from "@/lib/site";
@@ -13,16 +13,15 @@ const aboutTitle = `Quem está por trás de ${SITE_HOST}?`;
 const Hyperspeed = dynamic(() => import("./Hyperspeed"), { ssr: false });
 
 const blocks = [
-  { title: "Back-end & Web", desc: "Sistemas, APIs e aplicações", icon: Code2 },
-  { title: "Integrações", desc: "APIs externas e bancos de dados", icon: Plug },
-  { title: "Automação", desc: "Processos e fluxos internos", icon: Workflow },
-  { title: "Dados", desc: "Métricas e decisões orientadas", icon: BarChart3 },
+  { title: "Tráfego pago", desc: "Campanhas com foco em conversão", icon: TrendingUp },
+  { title: "Site em 72h", desc: "Página com identidade, pronta pra vender", icon: LayoutTemplate },
+  { title: "Dashboards", desc: "Métricas e KPIs em tempo real", icon: BarChart3 },
 ];
 
 const pillars = [
-  { label: "Código", sub: "Back-end & Web", icon: Box },
-  { label: "Integração", sub: "APIs & Dados", icon: Zap },
-  { label: "Entrega", sub: "Automação & escala", icon: Target },
+  { label: "Tráfego", sub: "Campanhas que trazem gente certa", icon: TrendingUp },
+  { label: "Site", sub: "Identidade e conversão em 72h", icon: LayoutTemplate },
+  { label: "Dados", sub: "Números claros para decidir", icon: BarChart3 },
 ];
 
 const floatingTags: Array<{ text: string; x: string; y: string }> = [];
@@ -184,7 +183,7 @@ function PillarsRotate() {
       </div>
 
       <p className="mt-8 text-center font-mono text-sm text-zinc-400 terminal-cursor">
-        Código que entrega. Integrações que funcionam. Dados que orientam.
+        Tráfego que chega. Site que converte. Dados que orientam.
       </p>
     </motion.div>
   );
@@ -237,19 +236,21 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="rounded-xl border-l-2 border-[#22c55e]/50 bg-[#0d0d0f] pl-6 pr-4 py-5"
+              className="rounded-xl border-l-2 border-[#22c55e]/50 bg-[#0d0d0f] pl-6 pr-5 py-6"
             >
-              <p className="mb-4 text-lg leading-relaxed text-zinc-300">
-                No <strong className="text-white">{SITE_HOST}</strong>, desenvolvimento desde <strong className="text-white">2022</strong>.{" "}
-                Construo o que roda por trás da tela: <span className="text-zinc-200">APIs</span>,{" "}
-                <span className="text-zinc-200">integrações</span>, <span className="text-zinc-200">automações</span> e soluções em que{" "}
-                <span className="text-[#22c55e]">dados</span> viram decisão e entrega.
+              <p className="text-lg leading-relaxed text-zinc-300">
+                No <strong className="text-white">{SITE_HOST}</strong>, atuo desde{" "}
+                <strong className="text-white">2022</strong>. Junto o digital no mesmo lugar:{" "}
+                <span className="text-zinc-100">tráfego pago</span> para trazer quem compra,{" "}
+                <span className="text-zinc-100">site em 72h</span> com identidade e foco em conversão, e{" "}
+                <span className="text-[#22c55e]">dashboards</span> para os números virarem decisão.
               </p>
-              <p className="text-xl font-medium text-white md:text-2xl">
-                Eu construo sistemas que <span className="text-[#22c55e] cyber-text-glow">organizam e escalam</span>.
+              <p className="mt-5 font-[family-name:var(--font-space)] text-xl font-semibold leading-snug text-white md:text-2xl">
+                Campanhas, páginas e dados <span className="text-[#22c55e] cyber-text-glow">no mesmo sistema</span> —
+                para organizar o que está solto e escalar o que já vende.
               </p>
-              <p className="mt-3 border-t border-[#22c55e]/20 pt-4 text-base font-medium text-[#22c55e]/90">
-                Início de um futuro próspero
+              <p className="mt-5 border-t border-[#22c55e]/20 pt-4 font-mono text-sm tracking-wide text-[#22c55e]">
+                Início de um futuro próspero.
               </p>
             </motion.div>
           </div>
@@ -258,7 +259,7 @@ export default function About() {
 
       {/* Carrossel infinito em tela inteira (ocupa toda a largura da viewport) */}
       <div className="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden py-2 mb-20">
-        <div className="infinite-carousel infinite-carousel--full" aria-label="Back-end, Integrações, Automação, Dados">
+        <div className="infinite-carousel infinite-carousel--full" aria-label="Tráfego pago, Site em 72h, Dashboards">
           <div className="infinite-carousel-track">
             {[...blocks, ...blocks, ...blocks].map((item, i) => (
               <motion.div

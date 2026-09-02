@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ClipboardList, Terminal } from "lucide-react";
+import { ClipboardList, MessageCircle, Terminal } from "lucide-react";
 import BlurText from "./BlurText";
 import Magnet from "./Magnet";
+import { openChatbase } from "./ChatbaseWidget";
 
 export default function CTA() {
   return (
@@ -79,6 +80,14 @@ export default function CTA() {
           <p className="max-w-sm font-mono text-[10px] leading-relaxed text-zinc-600">
             Na próxima tela você escolhe entre tráfego, dashboards ou site; em seguida abrimos o formulário guiado daquele serviço.
           </p>
+          <button
+            type="button"
+            onClick={openChatbase}
+            className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#22c55e] underline-offset-2 transition hover:underline"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Ou converse com o assistente
+          </button>
         </motion.div>
 
         <motion.p

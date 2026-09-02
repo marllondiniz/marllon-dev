@@ -28,7 +28,7 @@ import CountUp from "@/app/components/CountUp";
 import CompareGenericVsIdentity from "@/app/components/CompareGenericVsIdentity";
 import IframeModal from "@/app/components/IframeModal";
 
-const WHATSAPP_NUMBER = "5527992338038";
+const WHATSAPP_NUMBER = "5527988792431";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Quero%20meu%20site%20em%2072h`;
 
 const PROBLEMS = [

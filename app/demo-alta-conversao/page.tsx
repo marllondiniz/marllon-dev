@@ -120,7 +120,7 @@ const STEPS = [
   },
 ];
 
-const WHATSAPP_NUMBER = "5527992338038";
+const WHATSAPP_NUMBER = "5527988792431";
 
 const PLANS = [
   {

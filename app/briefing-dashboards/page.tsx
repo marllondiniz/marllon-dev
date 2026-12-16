@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, BarChart2, Check, ChevronRight, FileStack, User 
 import BlurText from "@/app/components/BlurText";
 import Magnet from "@/app/components/Magnet";
 import CyberBackground from "@/app/components/CyberBackground";
+import { openWhatsAppWithForm, type WhatsAppFormField } from "@/lib/whatsapp";
 
 const STEPS = [
   { id: 1, icon: User, title: "Contato", desc: "Como eu te encontro" },
@@ -46,22 +47,6 @@ function formatBrazilianPhone(value: string): string {
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-}
-
-function buildGoal(p: { need: string; tools: string; context: string }): string {
-  const parts = [
-    "[Página: Serviços · Dashboards — Briefing]",
-    "",
-    "O que quer acompanhar no painel:",
-    p.need.trim(),
-    "",
-    "Onde estão os dados hoje / ferramenta principal:",
-    p.tools.trim() || "(não informado)",
-    "",
-    "Contexto (opcional):",
-    p.context.trim() || "(não informado)",
-  ];
-  return parts.join("\n");
 }
 
 function Field({
@@ -132,36 +117,21 @@ export default function BriefingDashboardsPage() {
     setStep(step + 1);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (step !== 3) return;
     setSubmitting(true);
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          whatsapp: form.whatsapp.trim(),
-          email: form.email.trim(),
-          goal: buildGoal({
-            need: form.need,
-            tools: form.tools,
-            context: form.context,
-          }),
-          source: "servicos-dashboards",
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { error?: string; ok?: boolean };
-      if (!res.ok) {
-        throw new Error(data.error || "Erro ao enviar.");
-      }
-      setDone(true);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : "Erro ao enviar. Tente novamente.");
-    } finally {
-      setSubmitting(false);
-    }
+    const fields: WhatsAppFormField[] = [
+      { label: "Seu nome completo", value: form.name },
+      { label: "Seu WhatsApp", value: form.whatsapp },
+      { label: "Seu e-mail", value: form.email },
+      { label: "O que você quer acompanhar no painel?", value: form.need },
+      { label: "Onde estão os dados hoje", value: form.tools },
+      { label: "Contexto extra", value: form.context },
+    ];
+    openWhatsAppWithForm(fields);
+    setSubmitting(false);
+    setDone(true);
   }
 
   if (done) {
@@ -179,7 +149,7 @@ export default function BriefingDashboardsPage() {
           </div>
           <h1 className="font-[family-name:var(--font-space)] text-3xl font-bold text-white">Briefing enviado!</h1>
           <p className="mt-4 text-zinc-400">
-            Recebi tudo. Entro em contato pelo WhatsApp ou e-mail para alinhar escopo, integrações e o que faz
+            Abrimos o WhatsApp com o seu briefing. Envie a mensagem para eu alinhar escopo, integrações e o que faz
             sentido no seu painel.
           </p>
           <Link

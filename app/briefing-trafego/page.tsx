@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronRight, User, TrendingUp, Target } 
 import BlurText from "@/app/components/BlurText";
 import Magnet from "@/app/components/Magnet";
 import CyberBackground from "@/app/components/CyberBackground";
+import { openWhatsAppWithForm, type WhatsAppFormField } from "@/lib/whatsapp";
 
 const STEPS = [
   { id: 1, icon: User,       title: "Contato",           desc: "Como eu te encontro" },
@@ -106,7 +107,7 @@ export default function BriefingTrafegoPage() {
     setStep(step + 1);
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (step !== 3) return;
     if (!isValidBudget(form.budget)) {
@@ -114,27 +115,20 @@ export default function BriefingTrafegoPage() {
       return;
     }
     setSubmitting(true);
-    try {
-      const res = await fetch("/api/traffic-briefing", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          whatsapp: form.whatsapp.trim(),
-          email: form.email.trim(),
-          current_situation: form.current_situation.trim(),
-          goals: form.goals.trim(),
-          budget: form.budget.trim() || undefined,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Erro ao enviar.");
-      setDone(true);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : "Erro ao enviar. Tente novamente.");
-    } finally {
-      setSubmitting(false);
-    }
+    const fields: WhatsAppFormField[] = [
+      { label: "Seu nome completo", value: form.name },
+      { label: "Seu WhatsApp", value: form.whatsapp },
+      { label: "Seu e-mail", value: form.email },
+      {
+        label: "O que você vende, para quem, e como está sua situação com tráfego hoje?",
+        value: form.current_situation,
+      },
+      { label: "O que você quer alcançar e qual plataforma quer usar?", value: form.goals },
+      { label: "Orçamento mensal para anúncios", value: form.budget },
+    ];
+    openWhatsAppWithForm(fields);
+    setSubmitting(false);
+    setDone(true);
   }
 
   if (done) {
@@ -148,7 +142,8 @@ export default function BriefingTrafegoPage() {
           </div>
           <h1 className="font-[family-name:var(--font-space)] text-3xl font-bold text-white">Briefing enviado!</h1>
           <p className="mt-4 text-zinc-400">
-            Recebi tudo. Analiso sua situação e entro em contato em breve para alinhar os próximos passos da gestão de tráfego.
+            Abrimos o WhatsApp com o seu briefing. Envie a mensagem para eu analisar sua situação e alinhar os próximos
+            passos da gestão de tráfego.
           </p>
           <Link href="/servicos/gestao-de-trafego" className="mt-8 inline-flex items-center gap-2 rounded-xl border border-zinc-600 px-6 py-3.5 font-semibold text-zinc-300 transition hover:border-[#22c55e]/40 hover:text-white">
             <ArrowLeft className="h-4 w-4" />

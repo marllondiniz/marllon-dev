@@ -11,6 +11,7 @@ import {
 import BlurText from "@/app/components/BlurText";
 import Magnet from "@/app/components/Magnet";
 import CyberBackground from "@/app/components/CyberBackground";
+import { openWhatsAppWithForm, type WhatsAppFormField } from "@/lib/whatsapp";
 
 const STEPS = [
   { id: 1, icon: Target,  title: "Sua oferta",         desc: "O que você vende e para quem" },
@@ -126,7 +127,7 @@ function BriefingContent() {
     return false;
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (step !== 5) return;
     if (!isValidBrazilianPhone(form.whatsapp)) {
@@ -134,20 +135,28 @@ function BriefingContent() {
       return;
     }
     setSubmitting(true);
-    try {
-      const res = await fetch("/api/briefing", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, plan: selectedPlan || undefined }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Erro ao enviar.");
-      setDone(true);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : "Erro ao enviar. Tente novamente.");
-    } finally {
-      setSubmitting(false);
-    }
+    const fields: WhatsAppFormField[] = [
+      ...(selectedPlan ? [{ label: "Plano de interesse", value: selectedPlan }] : []),
+      { label: "O que você vende?", value: form.product },
+      { label: "Quem é seu cliente ideal?", value: form.audience },
+      { label: "Qual a principal transformação ou resultado que você entrega?", value: form.benefit },
+      { label: "Qual ação você quer que a pessoa faça na página?", value: form.cta },
+      { label: "Qual o preço e condições de pagamento?", value: form.pricing },
+      { label: "Quais as principais objeções do seu cliente antes de comprar?", value: form.objections },
+      { label: "O que você já tem disponível?", value: form.materials },
+      { label: "Links do seu negócio", value: form.brandLinks },
+      { label: "Onde essa página será usada?", value: form.pageLocation },
+      { label: "Qual o prazo que você precisa?", value: form.deadline },
+      { label: "Qual fonte de tráfego você vai usar?", value: form.traffic },
+      { label: "Precisa integrar com alguma ferramenta?", value: form.integration },
+      { label: "Seu nome completo", value: form.name },
+      { label: "Seu WhatsApp", value: form.whatsapp },
+      { label: "Referências de páginas que você admira", value: form.references },
+      { label: "Restrições ou observações importantes", value: form.restrictions },
+    ];
+    openWhatsAppWithForm(fields);
+    setSubmitting(false);
+    setDone(true);
   }
 
   if (done) {
@@ -161,7 +170,8 @@ function BriefingContent() {
           </div>
           <h1 className="font-[family-name:var(--font-space)] text-3xl font-bold text-white">Briefing enviado!</h1>
           <p className="mt-4 text-zinc-400">
-            Recebi tudo. Já estou analisando e entro em contato em até 2h pelo WhatsApp com a proposta da sua página.
+            Abrimos o WhatsApp com o seu briefing. Envie a mensagem para eu receber e retorno em até 2h com a proposta da
+            sua página.
           </p>
           {selectedPlan && (
             <p className="mt-3 font-mono text-xs text-[#22c55e]">Plano: {selectedPlan}</p>

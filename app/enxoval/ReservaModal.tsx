@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Minus, Plus, ExternalLink, Gift, Loader2, Heart, AlertCircle } from "lucide-react";
 import ProductImage from "./ProductImage";
+import { openWhatsAppWithForm } from "@/lib/whatsapp";
 import type { EnxovalItemWithStatus } from "./types";
 
 function formatBrazilianPhone(value: string): string {
@@ -43,7 +44,7 @@ type Props = {
 
 const DEFAULT_COLOR = { bg: "bg-teal-500/20", icon: "text-teal-300" };
 
-export default function ReservaModal({ item, categoryName = "", onClose, onSuccess }: Props) {
+export default function ReservaModal({ item, categoryName = "", onClose }: Props) {
   const maxQty = item.disponivel;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -66,32 +67,20 @@ export default function ReservaModal({ item, categoryName = "", onClose, onSucce
     return Object.keys(e).length === 0;
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate() || submitting) return;
 
     setSubmitting(true);
-    try {
-      const res = await fetch("/api/enxoval/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          item_id: item.id,
-          name: name.trim(),
-          phone: phone.trim(),
-          quantity,
-          message: message.trim() || undefined,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Erro ao reservar.");
-      onSuccess();
-      onClose();
-    } catch (err) {
-      setErrors({ quantity: err instanceof Error ? err.message : "Erro ao reservar." });
-    } finally {
-      setSubmitting(false);
-    }
+    openWhatsAppWithForm([
+      { label: "Item", value: item.name },
+      { label: "Nome completo", value: name },
+      { label: "Telefone / WhatsApp", value: phone },
+      { label: "Quantidade", value: String(quantity) },
+      { label: "Mensagem", value: message },
+    ]);
+    setSubmitting(false);
+    onClose();
   }
 
   return (

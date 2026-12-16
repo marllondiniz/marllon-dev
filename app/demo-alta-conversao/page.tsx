@@ -120,8 +120,6 @@ const STEPS = [
   },
 ];
 
-const WHATSAPP_NUMBER = "5527988792431";
-
 const PLANS = [
   {
     id: "express",

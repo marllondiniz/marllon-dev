@@ -109,7 +109,7 @@ export default function Hero() {
           style={{ translateZ: 40 }}
         >
           <BlurText
-            text="Site pronto em 72h, tráfego que traz cliente"
+            text="Mais vendas e clareza"
             as="h1"
             animateBy="words"
             delay={150}
@@ -117,7 +117,7 @@ export default function Hero() {
             className="justify-center font-[family-name:var(--font-space)] text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
           />
           <BlurText
-            text="e os números num só painel."
+            text="no digital."
             as="span"
             animateBy="words"
             delay={150}
@@ -134,49 +134,25 @@ export default function Hero() {
           style={{ translateZ: 30 }}
           className="mx-auto mt-5 max-w-2xl text-lg font-medium tracking-wide sm:text-xl md:text-2xl"
         >
-          <span
-            className="shiny-text"
-            data-text="Página a partir de R$ 497, com copy, Pixel e GA4. Se não ficar pronta em 72h, você não paga."
-          >
-            Página a partir de R$ 497, com copy, Pixel e GA4. Se não ficar pronta em 72h, você não paga.
+          <span className="shiny-text" data-text="Proposta alinhada ao que você precisa vender.">
+            Proposta alinhada ao que você precisa vender.
           </span>
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          style={{ translateZ: 25 }}
-          className="mx-auto mt-6 max-w-2xl rounded-xl border border-[#22c55e]/20 bg-black/50 px-5 py-4 text-left text-sm leading-relaxed text-zinc-300 backdrop-blur-md sm:text-center"
-        >
-          Desde 2022, com 26+ empresas atendidas. Site Express a partir de R$ 497, no ar em até 72h ou você não
-          paga. Pixel e GA4 instalados, WhatsApp ligado e uma rodada de ajustes inclusa.
-        </motion.div>
-
-        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          style={{ translateZ: 20 }}
-          className="mx-auto mt-4 max-w-xl font-mono text-sm text-zinc-400 terminal-cursor"
-        >
-          Campanhas, páginas e números no mesmo lugar — com execução e acompanhamento.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
           style={{ translateZ: 30 }}
           className="mt-10 flex justify-center"
         >
           <Magnet padding={60} magnetStrength={3}>
             <Link
-              href="/#contato"
+              href="/#servicos"
               className="inline-flex items-center gap-2 rounded-xl bg-[#22c55e] px-8 py-3.5 font-semibold text-black shadow-[0_0_24px_rgba(34,197,94,0.3)] transition hover:bg-[#16a34a] hover:shadow-[0_0_40px_rgba(34,197,94,0.5)]"
             >
               <ArrowDown className="h-5 w-5" />
-              Quero meu site em 72h
+              Saiba mais
             </Link>
           </Magnet>
         </motion.div>
